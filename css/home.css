@@ -21,7 +21,12 @@
 /* KTH tower illustration: sits flush on the hero's bottom edge, top fades into the navy. */
 .hero { padding-bottom: 0; }
 .hero-copy { padding-bottom: var(--section); }
-.hero-photo { align-self: end; justify-self: center; margin: 0; }
+.hero-photo {
+  align-self: end; justify-self: center; margin: 0;
+  /* Image bg #0e1f3c is darker per channel than --ink #101f42, so "lighten" shows the page navy there.
+   * Set on the figure, not the img, because the reveal animation makes the figure its own layer. */
+  mix-blend-mode: lighten;
+}
 .hero-photo img {
   display: block;
   width: auto;
