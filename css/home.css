@@ -18,16 +18,17 @@
 .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
 .hero .lead { margin: 36px 0 32px; max-width: 42ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-/* KTH crest in black and white, fading out to the background on every side. */
+/* KTH tower illustration: sits flush on the hero's bottom edge, top fades into the navy. */
+.hero { padding-bottom: 0; }
+.hero-copy { padding-bottom: var(--section); }
+.hero-photo { align-self: end; justify-self: center; margin: 0; }
 .hero-photo img {
-  width: 100%;
-  aspect-ratio: 536 / 440;
-  object-fit: cover;
-  object-position: 50% 45%;
-  filter: grayscale(1) contrast(1.05) brightness(.9);
-  opacity: .6;
-  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse closest-side, #000 66%, transparent 100%);
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(720px, 80vh);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
 }
 
 /* Key figures */
@@ -131,6 +132,7 @@
   .nav-cta { margin-left: 0; }
 
   .hero-grid, .split { grid-template-columns: 1fr; gap: 48px; }
+  .hero-copy { padding-bottom: 0; }
   .figures-grid { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
   .figures-grid > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .team-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
