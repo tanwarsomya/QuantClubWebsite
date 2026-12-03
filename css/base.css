@@ -1,7 +1,7 @@
 /* Design tokens, reset, typography and shared components. Loaded by every page.
  * Palette and type from the Figma "Draft 3 — Institutional (streamlined)". */
 :root {
-  --ink: #101f42;       /* dark sections: same navy as the logo background */
+  --ink: #1b1b1d;       /* dark sections */
   --paper: #f4f2ec;     /* light sections, light text on ink */
   --stone: #d2ccc0;     /* image placeholders, rules on paper */
   --accent: #535a6b;    /* solid buttons (paper text on it: 6.4:1) */
@@ -9,11 +9,11 @@
   --mist: #a7abb4;      /* secondary text on ink (8.0:1) */
   --dim: #8b909b;       /* eyebrows and quiet links on ink (5.8:1) */
   --line-dark: rgba(244, 242, 236, 0.16);
-  --line-light: rgba(16, 31, 66, 0.16);
+  --line-light: rgba(27, 27, 29, 0.16);
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --max: 1200px;
+  --max: 1440px;
   --gutter: 40px;
   --section: 120px;
 }
