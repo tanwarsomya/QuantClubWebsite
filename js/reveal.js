@@ -1,14 +1,13 @@
 /* First-time scroll reveal. Elements matching TARGETS fade and rise in when they
- * first enter the viewport; siblings revealed together are staggered. The
- * pipeline in "Our approach" also gets .is-visible, which draws its line.
+ * first enter the viewport; siblings revealed together are staggered.
  * Keep TARGETS in sync with the .js-reveal rule in css/base.css. */
 (function () {
   const root = document.documentElement;
   if (!root.classList.contains("js-reveal")) return;
-  const TARGETS = ".hero-inner > *, .hero-bar, section .eyebrow, .section-title, .approach-title, .step, .figures-grid > div, .partner, .team-card, .teams-title, .list li, .partners .btn";
+  const TARGETS = ".hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path";
   const STAGGER = 0.09; // seconds between items revealed in the same batch
 
-  const els = [...document.querySelectorAll(TARGETS), ...document.querySelectorAll("[data-pipeline]")];
+  const els = [...document.querySelectorAll(TARGETS)];
   if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("is-visible")); return; }
 
   const io = new IntersectionObserver((entries) => {

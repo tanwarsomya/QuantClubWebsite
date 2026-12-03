@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stockholm Student Quantitative Fund</title>
-  <meta name="description" content="Stockholm Student Quantitative Fund: student-led quantitative finance at KTH. Bridging the gap between academic theory and systematic investing.">
+  <meta name="description" content="Stockholm Student Quantitative Fund: a student-run quantitative fund at KTH, applying research, technology and disciplined risk management to systematic investing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/home.css">
   <script>
     /* Hide reveal targets before first paint; js/reveal.js shows them as they scroll in. */
@@ -18,226 +17,198 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
 </head>
 <body id="top">
-  <header class="nav">
+  <header class="nav dark">
     <nav class="container nav-inner" aria-label="Main">
       <a href="#top" aria-label="Stockholm Student Quantitative Fund, home"><span data-logo></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#teams">About</a></li>
-        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#approach">Approach</a></li>
         <li><a href="#teams">Teams</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a class="btn btn-outline" href="#">Become a Member <span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="#insights">Research</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="#join">Careers</a></li>
+        <li class="nav-cta"><a class="btn btn-solid" href="#join">Apply</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <!-- Hero: rotatable 3D surface on desktop, the circle mark on mobile -->
     <section class="hero dark" aria-labelledby="hero-title">
-      <div class="hero-3d" data-surface aria-hidden="true">
-        <span class="chip" data-chip="sigma">σ = 0.342 &nbsp; ∂σ/∂K = −0.08</span>
-        <span class="chip" data-chip="t">t + 1</span>
-        <span class="chip" data-chip="p">P(event) → 0.71</span>
-        <span class="peak-ring" data-chip="ring"></span>
-      </div>
-      <div class="container hero-inner">
-        <p class="eyebrow"><span class="diamond" aria-hidden="true">◆</span> Stockholm Student Quantitative Fund / KTH</p>
-        <h1 id="hero-title" class="hero-title">Where mathematics meets markets.</h1>
-        <div class="hero-mobile-mark" data-hero-wave aria-hidden="true"></div>
-        <p class="hero-lead">A student-run fund turning probability, code and capital into systematic strategies.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#">Become a Member <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#approach">Explore the research <span class="arrow" aria-hidden="true">↗</span></a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Stockholm Student Quantitative Fund</p>
+          <h1 id="hero-title" class="display">Where mathematics meets markets.</h1>
+          <p class="lead">A student-run quantitative fund at KTH, applying research, technology and disciplined risk management to systematic investing.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#join">Become a member</a>
+            <a class="btn btn-outline" href="#approach">Our approach</a>
+          </div>
         </div>
-      </div>
-      <div class="container hero-bar">
-        <p class="hero-drag"><span aria-hidden="true">◎</span> Hover to move the surface</p>
-        <p class="hero-axes">X: Strike &nbsp;&nbsp; Y: Maturity &nbsp;&nbsp; Z: Implied vol</p>
-        <a href="#figures">Scroll <span aria-hidden="true">↓</span></a>
+        <figure class="hero-photo">
+          <img src="assets/kth-crest.jpg" alt="The KTH crest, a crown above a laurel wreath, on the brick wall of the KTH campus" width="1400" height="933">
+        </figure>
       </div>
     </section>
 
-    <!-- Key figures (placeholders until numbers are confirmed) -->
-    <section id="figures" class="figures light" aria-label="Key figures">
+    <section class="figures light" aria-label="Key figures">
       <dl class="container figures-grid">
         <div><dt>Members</dt><dd>[XX]</dd></div>
-        <div><dt>Strategies</dt><dd>[XX]</dd></div>
-        <div><dt>Founded</dt><dd>[ÅR]</dd></div>
+        <div><dt>Strategies researched</dt><dd>[XX]</dd></div>
+        <div><dt>Founded</dt><dd>[Year]</dd></div>
         <div><dt>Partners</dt><dd>[XX]</dd></div>
       </dl>
     </section>
 
-    <!-- Partners, placed high up as requested -->
-    <section id="partners" class="partners light alt" aria-labelledby="partners-title">
-      <div class="container">
-        <p class="eyebrow">Sponsors</p>
-        <h2 id="partners-title" class="section-title">Our partners</h2>
-        <ul class="partner-list">
-          <li class="partner">
-            <div class="partner-logo">[LOGGA]</div>
-            <div>
-              <p class="eyebrow">Main partner</p>
-              <h3>[Partner]</h3>
-              <p>[Kort text om partnern och samarbetet.]</p>
-            </div>
-          </li>
-          <li class="partner">
-            <div class="partner-logo">[LOGGA]</div>
-            <div>
-              <p class="eyebrow">Main partner</p>
-              <h3>[Partner]</h3>
-              <p>[Kort text om partnern och samarbetet.]</p>
-            </div>
-          </li>
-        </ul>
-        <a class="btn btn-navy" href="#">Become a sponsor</a>
-      </div>
-    </section>
-
-    <!-- Approach: the pipeline every idea runs through -->
-    <section id="approach" class="approach dark" aria-labelledby="approach-title">
-      <div class="container">
-        <p class="eyebrow">01 — How we work</p>
-        <h2 id="approach-title" class="approach-title">Every idea runs<br>the same pipeline.</h2>
-        <div class="pipeline" data-pipeline>
-          <article class="step step-1">
-            <p class="step-no">01</p>
-            <h3>Research</h3>
-            <p>Hypotheses from papers, data and market structure.</p>
-          </article>
-          <article class="step step-2">
-            <p class="step-no">02</p>
-            <h3>Develop</h3>
-            <p>Production-grade code, data pipelines and models.</p>
-          </article>
-          <article class="step step-3">
-            <p class="step-no">03</p>
-            <h3>Test</h3>
-            <p>Backtests, risk limits and paper trading before capital.</p>
-          </article>
-          <div class="pipeline-line" aria-hidden="true">
-            <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
-              <path d="M0.0 50.0L12.5 43.4L25.0 37.0L37.5 30.9L50.0 25.3L62.5 20.3L75.0 16.0L87.5 12.6L100.0 10.1L112.5 8.5L125.0 8.0L137.5 8.5L150.0 10.1L162.5 12.6L175.0 16.0L187.5 20.3L200.0 25.3L212.5 30.9L225.0 37.0L237.5 43.4L250.0 50.0L262.5 56.6L275.0 63.0L287.5 69.1L300.0 74.7L312.5 79.7L325.0 84.0L337.5 87.4L350.0 89.9L362.5 91.5L375.0 92.0L387.5 91.5L400.0 89.9L412.5 87.4L425.0 84.0L437.5 79.7L450.0 74.7L462.5 69.1L475.0 63.0L487.5 56.6L500.0 50.0L512.5 43.4L525.0 37.0L537.5 30.9L550.0 25.3L562.5 20.3L575.0 16.0L587.5 12.6L600.0 10.1L612.5 8.5L625.0 8.0L637.5 8.5L650.0 10.1L662.5 12.6L675.0 16.0L687.5 20.3L700.0 25.3L712.5 30.9L725.0 37.0L737.5 43.4L750.0 50.0L762.5 56.6L775.0 63.0L787.5 69.1L800.0 74.7L812.5 79.7L825.0 84.0L837.5 87.4L850.0 89.9L862.5 91.5L875.0 92.0L887.5 91.5L900.0 89.9L912.5 87.4L925.0 84.0L937.5 79.7L950.0 74.7L962.5 69.1L975.0 63.0L987.5 56.6L1000.0 50.0" />
-            </svg>
-            <span class="node" style="left:0"></span>
-            <span class="node" style="left:50%"></span>
-            <span class="node" style="left:100%"></span>
-          </div>
+    <section id="about" class="about dark" aria-labelledby="about-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Who we are</p>
+          <h2 id="about-title" class="section-title">Bridging academic theory and systematic investing.</h2>
+          <p class="body">Stockholm Student Quantitative Fund is run by students at KTH Royal Institute of Technology who apply mathematics, statistics and software to financial markets.</p>
+          <p class="body">Our members research, build and test systematic strategies under the same standards of rigour and risk management used across the industry.</p>
+          <a class="link" href="#">Learn more about us <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="about-photos">
+          <figure class="about-photo">
+            <img src="assets/trading-desk.jpg" alt="A trading desk with several screens showing market data" width="1280" height="853" loading="lazy">
+          </figure>
+          <figure class="about-photo">
+            <img src="assets/team-table.jpg" alt="Students working together around a table with notebooks and laptops" width="612" height="408" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Teams: three teams and the board, over an orbit background -->
+    <section id="approach" class="approach light" aria-labelledby="approach-title">
+      <div class="container">
+        <p class="eyebrow">Our approach</p>
+        <h2 id="approach-title" class="section-title">Research. Develop. Test.</h2>
+        <ol class="steps">
+          <li class="step"><span class="num">01</span><h3>Research</h3><p>Hypotheses grounded in academic literature, market structure and data.</p></li>
+          <li class="step"><span class="num">02</span><h3>Develop</h3><p>Production-quality code, data pipelines and models built by our development team.</p></li>
+          <li class="step"><span class="num">03</span><h3>Test</h3><p>Rigorous backtesting, risk limits and paper trading before any capital is allocated.</p></li>
+        </ol>
+      </div>
+    </section>
+
     <section id="teams" class="teams dark" aria-labelledby="teams-title">
-      <svg class="orbits" viewBox="0 0 1200 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="orbit-spin"><g transform="rotate(-8 600 420)" fill="none" stroke-width="1" data-orbits><ellipse cx="600" cy="420" rx="180" ry="76" stroke="var(--gold)" /><ellipse cx="600" cy="420" rx="300" ry="126" stroke="var(--slate)" /><ellipse cx="600" cy="420" rx="420" ry="176" stroke="var(--gold)" /><ellipse cx="600" cy="420" rx="540" ry="227" stroke="var(--slate)" /><ellipse cx="600" cy="420" rx="680" ry="286" stroke="var(--gold)" /></g></g>
-        <circle class="orbit-sun" cx="600" cy="420" r="7" />
-      </svg>
-      <div class="container teams-inner">
-        <div class="team-grid">
-          <div class="teams-center">
-            <p class="eyebrow">02 — Where you can contribute</p>
-            <h2 id="teams-title" class="teams-title">Three teams.<br>One fund.</h2>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Our teams</p>
+            <h2 id="teams-title" class="section-title">Four teams. One fund.</h2>
           </div>
-          <article class="team-card">
-            <div class="team-portrait" aria-hidden="true"><span>Team lead<br>portrait</span></div>
-            <div class="team-body">
-              <h3>Research &amp; Trading</h3>
-              <p>Writing papers, developing mathematical models, and backtesting and executing our strategies.</p>
-              <a class="more" href="#">Meet the team <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a>
-            </div>
-          </article>
-          <article class="team-card">
-            <div class="team-portrait" aria-hidden="true"><span>Team lead<br>portrait</span></div>
-            <div class="team-body">
-              <h3>Development</h3>
-              <p>Building the infrastructure, data pipelines and tooling behind the fund.</p>
-              <a class="more" href="#">Meet the team <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a>
-            </div>
-          </article>
-          <article class="team-card">
-            <div class="team-portrait" aria-hidden="true"><span>Team lead<br>portrait</span></div>
-            <div class="team-body">
-              <h3>Marketing &amp; Sales</h3>
-              <p>Telling our story, running events and bringing in partners. Now hiring.</p>
-              <a class="more" href="#">Apply now <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a>
-            </div>
-          </article>
-          <article class="team-card">
-            <div class="team-portrait" aria-hidden="true"><span>Team lead<br>portrait</span></div>
-            <div class="team-body">
-              <h3>Board</h3>
-              <p>Leading the fund, setting its direction and coordinating the teams.</p>
-              <a class="more" href="#">Meet the board <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a>
-            </div>
-          </article>
+          <a class="link" href="#">View all teams <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="team-grid">
+          <article class="team"><h3>Research &amp; Trading</h3><p>Signals, models, execution and position limits.</p><a class="link link-muted" href="#">Explore <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Development</h3><p>Infrastructure, data pipelines and backtesting.</p><a class="link link-muted" href="#">Explore <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Marketing &amp; Sales</h3><p>Partnerships, events and community.</p><a class="link link-muted" href="#">Explore <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Board</h3><p>Leading the fund and coordinating the teams.</p><a class="link link-muted" href="#">Meet the board <span aria-hidden="true">→</span></a></article>
         </div>
       </div>
     </section>
 
-    <!-- Open positions and events -->
-    <section id="news" class="news light" aria-label="Open positions and events">
-      <div class="container news-grid">
-        <div>
-          <p class="eyebrow">03 — Jobs</p>
-          <h2 class="section-title">Open positions</h2>
-          <ul class="list">
-            <li><time>[DATUM]</time><strong>Marketing &amp; Sales Associate</strong><a class="more" href="#">Read more <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a></li>
-            <li><time>[DATUM]</time><strong>[Roll 2]</strong><a class="more" href="#">Read more <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a></li>
-            <li><time>[DATUM]</time><strong>[Roll 3]</strong><a class="more" href="#">Read more <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a></li>
-          </ul>
+    <section id="insights" class="insights light" aria-labelledby="insights-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Insights</p>
+            <h2 id="insights-title" class="section-title">Latest from the fund</h2>
+          </div>
+          <a class="link" href="#">All insights <span aria-hidden="true">→</span></a>
         </div>
-        <div>
-          <p class="eyebrow">03 — Events</p>
-          <h2 class="section-title">Upcoming and recent</h2>
-          <ul class="list">
-            <li><time>[DATUM]</time><strong>[Event med partner]</strong><a class="more" href="#">Read more <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a></li>
-            <li><time>[DATUM]</time><strong>[Föreläsning]</strong><a class="more" href="#">Read more <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a></li>
-            <li><time>[DATUM]</time><strong>[Case-tävling]</strong><a class="more" href="#">Read more <span class="more-arrows" aria-hidden="true"><span class="more-arrow">&gt;</span><span class="more-arrow">&gt;</span></span></a></li>
-          </ul>
+        <div class="post-grid">
+          <a class="post" href="#"><div class="post-img" aria-hidden="true"></div><p class="tag">Research</p><h3>[Title of research note]</h3><p class="date">[Date]</p></a>
+          <a class="post" href="#"><div class="post-img" aria-hidden="true"></div><p class="tag">Event</p><h3>[Title of event recap]</h3><p class="date">[Date]</p></a>
+          <a class="post" href="#"><div class="post-img" aria-hidden="true"></div><p class="tag">News</p><h3>[Title of announcement]</h3><p class="date">[Date]</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners" class="partners dark" aria-labelledby="partners-title">
+      <div class="container">
+        <p class="eyebrow center">Partners</p>
+        <h2 id="partners-title" class="section-title center">Supported by industry</h2>
+        <ul class="logo-grid">
+          <li>[Logo]</li><li>[Logo]</li><li>[Logo]</li><li>[Logo]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Get involved: three different levels of commitment -->
+    <section id="join" class="join light" aria-labelledby="join-title">
+      <div class="container">
+        <p class="eyebrow">Get involved</p>
+        <h2 id="join-title" class="section-title">Join the fund.</h2>
+        <p class="body join-intro">We recruit students from all programmes who share our curiosity and rigour. Pick how involved you want to be.</p>
+
+        <div class="paths">
+          <!-- Membership sign-up. The form is a mock: replace .luma-mock with the Luma embed code when it's ready. -->
+          <article class="path path-member">
+            <p class="tag">Membership · open to all</p>
+            <h3>Become a member</h3>
+            <p>Join the community and get invites to lectures, workshops, case competitions and partner events by email. No application needed.</p>
+            <form class="luma-mock" novalidate>
+              <label class="sr-only" for="luma-email">Email address</label>
+              <input id="luma-email" type="email" name="email" placeholder="you@kth.se" autocomplete="email" required>
+              <button class="btn btn-solid" type="submit">Become a member</button>
+              <p class="form-note" role="status">Event calendar by Luma. Unsubscribe any time.</p>
+            </form>
+          </article>
+
+          <article class="path">
+            <p class="tag">Recruitment</p>
+            <h3>Apply for a position</h3>
+            <p>Work in one of our teams and help run the fund. We recruit in rounds, with an application and interviews.</p>
+            <div class="path-actions">
+              <a class="btn btn-solid" href="#">View open positions</a>
+              <p class="form-note" aria-hidden="true">&nbsp;</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="contact" class="footer">
+  <footer id="contact" class="footer dark">
     <div class="container">
       <div class="footer-grid">
         <div>
           <span data-logo></span>
-          <p class="footer-tagline">Student-led quantitative finance at KTH.</p>
+          <p class="footer-tagline">KTH Royal Institute of Technology</p>
+          <address>KTH U-huset, Brinellvägen 28A, 114 28 Stockholm</address>
+        </div>
+        <div>
+          <h3>Fund</h3>
+          <ul><li><a href="#about">About</a></li><li><a href="#approach">Approach</a></li><li><a href="#teams">Teams</a></li></ul>
+        </div>
+        <div>
+          <h3>Insights</h3>
+          <ul><li><a href="#insights">Research</a></li><li><a href="#join">Events</a></li><li><a href="#insights">News</a></li></ul>
         </div>
         <div>
           <h3>Connect</h3>
           <ul>
-            <li><a href="https://www.linkedin.com/company/kthqif/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
-            <li><a href="mailto:contact@kthquant.se">contact@kthquant.se</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Fund</h3>
-          <ul>
-            <li><a href="#approach">Our Approach</a></li>
-            <li><a href="#teams">Teams</a></li>
+            <li><a href="#join">Careers</a></li>
             <li><a href="#partners">Partners</a></li>
+            <li><a href="mailto:contact@kthquant.se">Contact</a></li>
+            <li><a href="https://www.linkedin.com/company/kthqif/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
-        </div>
-        <div>
-          <h3>Visit</h3>
-          <address>KTH U-huset<br>Brinellvägen 28A<br>114 28 Stockholm</address>
         </div>
       </div>
-      <p class="copyright">Stockholm Student Quantitative Fund © <span id="year">2026</span> · Org.nr 802558-6754</p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Stockholm Student Quantitative Fund · Org.nr 802558-6754</p>
+        <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+      </div>
     </div>
   </footer>
 
   <script src="js/logo.js"></script>
-  <script type="module" src="js/surface.js"></script>
-  <script src="js/orbits.js"></script>
   <script src="js/reveal.js"></script>
   <script src="js/main.js"></script>
 </body>

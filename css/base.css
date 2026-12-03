@@ -1,67 +1,117 @@
-/* Design tokens, reset and typography. Loaded by every page. */
+/* Design tokens, reset, typography and shared components. Loaded by every page.
+ * Palette and type from the Figma "Draft 3 — Institutional (streamlined)". */
 :root {
-  --navy: #0b162b;      /* page background (dark sections) */
-  --navy-2: #0f1e38;    /* raised dark surfaces */
-  --gold: #c9a24d;      /* accent; text only on navy (7.5:1) */
-  --gold-ink: #7a5c1a;  /* gold text on cream/sand (≥4.6:1) */
-  --cream: #f6f2e9;     /* light sections, light text on navy */
-  --sand: #e7dccc;      /* alternate light sections */
-  --slate: #b6bfcc;     /* secondary text on navy (9.7:1) */
-  --ink-soft: #4a5568;  /* secondary text on cream/sand (≥5.5:1) */
-  --line-dark: rgba(182, 191, 204, 0.18);
-  --line-light: rgba(11, 22, 43, 0.14);
+  --ink: #101f42;       /* dark sections: same navy as the logo background */
+  --paper: #f4f2ec;     /* light sections, light text on ink */
+  --stone: #d2ccc0;     /* image placeholders, rules on paper */
+  --accent: #535a6b;    /* solid buttons (paper text on it: 6.4:1) */
+  --slate: #545b6b;     /* secondary text on paper (6.3:1) */
+  --mist: #a7abb4;      /* secondary text on ink (8.0:1) */
+  --dim: #8b909b;       /* eyebrows and quiet links on ink (5.8:1) */
+  --line-dark: rgba(244, 242, 236, 0.16);
+  --line-light: rgba(16, 31, 66, 0.16);
 
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
-  --max: 1320px;
-  --gutter: 32px;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --max: 1200px;
+  --gutter: 40px;
+  --section: 120px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--navy);
-  color: var(--cream);
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-p { margin: 0; }
+h1, h2, h3 { margin: 0; }
+p, figure, dl, dd { margin: 0; }
 a { color: inherit; text-decoration: none; }
-ul { margin: 0; padding: 0; list-style: none; }
-img, svg { display: block; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+address { font-style: normal; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.dark { background: var(--ink); color: var(--paper); }
+.light { background: var(--paper); color: var(--ink); }
 
+/* Type */
+.display, .section-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+.display { font-size: clamp(3rem, 6.2vw, 5.25rem); }
+.section-title { font-size: clamp(2.1rem, 3.6vw, 2.75rem); line-height: 1.15; }
 .eyebrow {
-  font: 500 0.78rem/1.4 var(--mono);
+  margin-bottom: 14px;
+  font: 500 0.8rem/1.4 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--slate);
 }
-.light .eyebrow { color: var(--gold-ink); }
+.dark .eyebrow { color: var(--dim); }
+.body, .lead { color: var(--slate); font-size: 1.125rem; line-height: 1.55; }
+.dark .body, .dark .lead { color: var(--mist); }
+.center { text-align: center; }
 
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  font: 500 0.9rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.btn-solid { background: var(--accent); color: var(--paper); }
+.btn-solid:hover { background: #42485a; }
+.btn-outline { border-color: var(--paper); color: var(--paper); }
+.btn-outline:hover { background: var(--paper); color: var(--ink); }
+.btn-outline-dark { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-outline-dark:hover { background: var(--ink); color: var(--paper); }
+
+.link {
+  display: inline-flex;
+  gap: 8px;
+  font: 500 0.9rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.link span { transition: transform .2s; }
+.link:hover span { transform: translateX(4px); }
+.link-muted { color: var(--dim); font-size: 0.8rem; }
+.link-muted:hover { color: var(--paper); }
+
+@media (max-width: 900px) {
+  :root { --gutter: 32px; --section: 88px; }
+}
 @media (max-width: 640px) {
-  :root { --gutter: 16px; }
+  :root { --gutter: 20px; --section: 64px; }
 }
 
-/* Scroll reveal: an inline script in <head> adds .js-reveal to <html>; js/reveal.js
+/* Scroll reveal: the inline script in <head> adds .js-reveal to <html>; js/reveal.js
  * adds .is-visible the first time each element enters the viewport.
  * Keep this selector list in sync with TARGETS in js/reveal.js. */
-.js-reveal :is(.hero-inner > *, .hero-bar, section .eyebrow, .section-title, .approach-title, .step, .figures-grid > div, .partner, .team-card, .teams-title, .list li, .partners .btn) {
+.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path) {
   opacity: 0;
 }
-.js-reveal :is(.hero-inner > *, .hero-bar, section .eyebrow, .section-title, .approach-title, .step, .figures-grid > div, .partner, .team-card, .teams-title, .list li, .partners .btn).is-visible {
-  /* An animation, not a transition, so it never overrides an element's own hover transitions. */
+.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path).is-visible {
   animation: reveal-in .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s) both;
 }
 @keyframes reveal-in {
-  /* `translate`, not `transform`, so hover transforms (e.g. team cards) still apply. */
-  from { opacity: 0; translate: 0 18px; }
+  from { opacity: 0; translate: 0 16px; }
   to { opacity: 1; translate: none; }
 }
 
