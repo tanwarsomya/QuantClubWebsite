@@ -19,17 +19,13 @@
 .logo-mark { width: 38px; height: auto; flex: none; }
 .logo-word { font: 400 0.95rem/1.1 "Playfair Display", Georgia, serif; }
 
-/* Hero: black-and-white KTH campus photo covering the whole section, also behind the nav.
+/* Hero: KTH campus photo covering the whole section, also behind the nav.
  * The dark overlay keeps the text above 4.5:1. */
 .hero {
   position: relative; isolation: isolate;
   margin-top: -100px; /* slide up under the sticky nav (nav-inner height) */
   padding: calc(var(--section) + 100px) 0 var(--section);
   background: var(--ink) url("../assets/kth-campus.jpg") center 40% / cover no-repeat;
-}
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: inherit; filter: grayscale(1);
 }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
