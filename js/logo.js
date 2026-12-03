@@ -1,4 +1,4 @@
-/* SSQF logo: official mark (assets/logo-mark.png, navy background matches --ink) + wordmark.
+/* SSQF logo: official mark (assets/logo-mark.png) + wordmark.
  *   <span data-logo></span>         mark + "Stockholm Student / Quantitative Fund"
  *   <span data-logo="mark"></span>  mark only */
 document.querySelectorAll("[data-logo]").forEach((host) => {

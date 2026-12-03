@@ -1,7 +1,13 @@
 /* Landing page sections, in page order. */
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line-dark); }
+/* Frosted glass: translucent ink over whatever scrolls underneath (the hero photo at the top). */
+.nav.dark {
+  position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line-dark);
+  background: rgba(27, 27, 29, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100px; }
 .nav-links { display: flex; align-items: center; gap: 34px; font-size: 1rem; }
 .nav-links a:not(.btn) { color: var(--paper); opacity: .85; transition: opacity .2s; }
@@ -13,28 +19,26 @@
 .logo-mark { width: 38px; height: auto; flex: none; }
 .logo-word { font: 400 0.95rem/1.1 "Playfair Display", Georgia, serif; }
 
-/* Hero */
-.hero { padding: var(--section) 0; }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+/* Hero: black-and-white KTH campus photo covering the whole section, also behind the nav.
+ * The dark overlay keeps the text above 4.5:1. */
+.hero {
+  position: relative; isolation: isolate;
+  margin-top: -100px; /* slide up under the sticky nav (nav-inner height) */
+  padding: calc(var(--section) + 100px) 0 var(--section);
+  background: var(--ink) url("../assets/kth-campus.jpg") center 40% / cover no-repeat;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: inherit; filter: grayscale(1);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(27, 27, 29, .82) 0%, rgba(27, 27, 29, .6) 60%, rgba(27, 27, 29, .45) 100%);
+}
+.hero-grid { display: block; width: 100%; }
+.hero-copy { max-width: 640px; }
 .hero .lead { margin: 36px 0 32px; max-width: 42ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-/* KTH tower illustration: sits flush on the hero's bottom edge, top fades into the navy. */
-.hero { padding-bottom: 0; }
-.hero-copy { padding-bottom: var(--section); }
-.hero-photo {
-  align-self: end; justify-self: center; margin: 0;
-  /* Image bg #0e1f3c is darker per channel than --ink #101f42, so "lighten" shows the page navy there.
-   * Set on the figure, not the img, because the reveal animation makes the figure its own layer. */
-  mix-blend-mode: lighten;
-}
-.hero-photo img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: min(720px, 80vh);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
-}
 
 /* Key figures */
 .figures { padding: 48px 0 52px; }
@@ -127,6 +131,7 @@
 
 @media (max-width: 900px) {
   .nav-inner { height: 76px; }
+  .hero { margin-top: -76px; padding-top: calc(var(--section) + 76px); }
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0;
@@ -137,7 +142,6 @@
   .nav-cta { margin-left: 0; }
 
   .hero-grid, .split { grid-template-columns: 1fr; gap: 48px; }
-  .hero-copy { padding-bottom: 0; }
   .figures-grid { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
   .figures-grid > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .team-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
