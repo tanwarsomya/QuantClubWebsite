@@ -1,10 +1,11 @@
-/* SSQF logo: official mark (assets/logo-mark.png) + wordmark.
+/* SSQF logo: official mark (assets/logo-mark.png dark, logo-mark-light.png light) + wordmark.
  *   <span data-logo></span>         mark + "Stockholm Student / Quantitative Fund"
  *   <span data-logo="mark"></span>  mark only */
 document.querySelectorAll("[data-logo]").forEach((host) => {
   host.classList.add("logo");
   const img = document.createElement("img");
-  img.src = "assets/logo-mark.png";
+  // Dark mark by default; the light one where the background is solid dark (footer).
+  img.src = host.closest(".footer") ? "assets/logo-mark-light.png" : "assets/logo-mark.png";
   img.alt = "";
   img.className = "logo-mark";
   host.appendChild(img);
