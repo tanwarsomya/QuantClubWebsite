@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fireside chat with Petter Kolm · Stockholm Student Quantitative Fund</title>
+  <meta name="description" content="Petter Kolm, former Goldman Sachs quant and NYU Courant professor, on data, maths, master’s versus PhD and quant careers. A virtual fireside chat hosted by SSQF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=9">
+  <link rel="stylesheet" href="css/home.css?v=9">
+  <link rel="stylesheet" href="css/pages.css?v=9">
+  <script>
+    /* Hide reveal targets before first paint; js/reveal.js shows them as they scroll in. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-reveal");
+  </script>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+</head>
+<body id="top">
+  <header class="nav dark">
+    <nav class="container nav-inner" aria-label="Main">
+      <a href="index.html" aria-label="Stockholm Student Quantitative Fund, home"><span data-logo></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#approach">Approach</a></li>
+        <li><a href="index.html#teams">Teams</a></li>
+        <li><a href="index.html#insights" aria-current="page">Research</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="index.html#join">Careers</a></li>
+        <li class="nav-cta"><a class="btn btn-solid" href="positions.html">Apply</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head dark" aria-labelledby="page-title">
+      <div class="container">
+        <a class="link link-muted back" href="index.html#insights"><span aria-hidden="true">←</span> Latest from the fund</a>
+        <p class="eyebrow">Fireside chat</p>
+        <h1 id="page-title" class="article-title">A Wall Street quant’s advice for students: learn the maths, question the data</h1>
+        <p class="article-byline">A virtual fireside chat with Petter Kolm · Interview by Somya Tanwar</p>
+      </div>
+    </section>
+
+    <article class="article light" aria-labelledby="page-title">
+      <div class="container article-grid">
+        <div class="article-body">
+          <p class="article-lead">If you are studying maths or computer science and wondering whether to do a master’s, a PhD or go straight into finance, Petter Kolm has a clear message: build strong foundations, learn to question your data, and expect the field to keep changing.</p>
+          <p>Kolm is a former Goldman Sachs quant who headed the Mathematics in Finance program at NYU Courant and won Risk.net’s Buy-side Quant of the Year award. The Stockholm Student Quantitative Fund (SSQF) invited him for an interview, conducted by KTH student Somya Tanwar.</p>
+          <h2 id="your-data-matters-more-than-your-model">Your data matters more than your model</h2>
+          <p>If you have taken a machine learning course, Kolm’s main research result may surprise you. His group found that a plain LSTM is all you need to predict the mid-price in a limit order book, as long as the data is handled carefully. Deeper networks and transformers add little.</p>
+          <p>The reason is how markets work. Every time a trade happens, informed participants cancel and replace their orders, so the order book is rebuilt. Only the latest 100 to 200 updates carry information, and a model with a longer memory has nothing extra to learn from. Kolm said he was shocked by how predictable the mid-price turned out to be.</p>
+          <p>His takeaway for students is to treat financial data as very blurry images, not the clean datasets from coursework. Before choosing a model, ask whether the data is biased, how noisy it is, how to deal with outliers, and how to normalise it.</p>
+          <h2 id="do-the-maths-even-when-ai-can-do-it-for-you">Do the maths, even when AI can do it for you</h2>
+          <p>Asked what to study, Kolm said to take as much mathematics and computer science as you can during your bachelor’s. AI can give you a proof or a piece of code on demand, but only someone with solid foundations can tell whether the answer is right. Even traders need this: today’s trading floors are quiet and analytical, and big hedge funds run their own LLMs. Using AI is nothing to be ashamed of, he said, but nobody puts millions behind a strategy whose quant does not understand every step.</p>
+          <h2 id="masters-or-phd">Master’s or PhD?</h2>
+          <p>A typical PhD takes around five years, and for a career in industry those years may be worth more than the degree. Kolm sees a specialised master’s as the usual way into finance, since most jobs are on the buy side or sell side and practical skills, like judging whether a piece of code looks right, are not learned in a PhD. A doctorate fits those who want to go deep into a narrow topic or stay in academia. If you are unsure, he recommends doing a thesis or research project over a full term to find out whether research suits you.</p>
+          <h2 id="expect-the-job-to-change">Expect the job to change</h2>
+          <p>When Kolm started, the most sought-after quant job was trading exotic derivatives, and those desks closed almost overnight after the financial crisis. Most options models date from the 1990s, he noted, and the next big thing will be something else. Wall Street hires people who can work with data, automate and deliver, so keep learning new tools, AI included. Quants still have a place in the AI era, he argued, because quants solve problems and the problems and tools have always changed.</p>
+          <h2 id="why-sweden-has-so-few-hedge-funds">Why Sweden has so few hedge funds</h2>
+          <p>Raising capital is hard in Sweden, Kolm said, and the United States has more investors and better infrastructure for introductions. He pointed to Lynx as a very successful Swedish firm that started small and had a long road. On prediction markets, he called them too illiquid for institutions and hard to scale, though they may suit small players. He doubts they will become a standard instrument and expects regulation to hit them hard soon.</p>
+        </div>
+        <aside class="article-aside" aria-label="About this chat">
+          <div>
+            <p class="eyebrow">The guest</p>
+            <h2>Petter Kolm</h2>
+            <ul class="facts">
+              <li>Former quant at Goldman Sachs</li>
+              <li>Headed the Mathematics in Finance program at NYU Courant</li>
+              <li>Risk.net Buy-side Quant of the Year</li>
+            </ul>
+          </div>
+          <nav aria-label="In this article">
+            <p class="eyebrow">In this article</p>
+            <ul class="topics">
+              <li><a href="#your-data-matters-more-than-your-model">Your data matters more than your model</a></li>
+              <li><a href="#do-the-maths-even-when-ai-can-do-it-for-you">Do the maths, even when AI can do it for you</a></li>
+              <li><a href="#masters-or-phd">Master’s or PhD?</a></li>
+              <li><a href="#expect-the-job-to-change">Expect the job to change</a></li>
+              <li><a href="#why-sweden-has-so-few-hedge-funds">Why Sweden has so few hedge funds</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </article>
+
+    <section class="contact-strip dark" aria-labelledby="more-title">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">Events</p>
+          <h2 id="more-title" class="section-title">Don’t miss the next one.</h2>
+        </div>
+        <div>
+          <p class="body">Talks, workshops and fireside chats like this one are open to all members. Sign up on Luma to get invites by email.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://luma.com/ssqf" target="_blank" rel="noopener">Become a member</a>
+            <a class="btn btn-outline" href="index.html#insights">Back to insights</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span data-logo></span>
+          <p class="footer-tagline">KTH Royal Institute of Technology</p>
+          <address>KTH U-huset, Brinellvägen 28A, 114 28 Stockholm<br><a href="mailto:contact@ssqf.se">contact@ssqf.se</a></address>
+        </div>
+        <div>
+          <h3>Fund</h3>
+          <ul><li><a href="index.html#about">About</a></li><li><a href="index.html#approach">Approach</a></li><li><a href="index.html#teams">Teams</a></li></ul>
+        </div>
+        <div>
+          <h3>Insights</h3>
+          <ul><li><a href="index.html#insights">Research</a></li><li><a href="index.html#join">Events</a></li><li><a href="index.html#insights">News</a></li></ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="positions.html">Careers</a></li>
+            <li><a href="index.html#partners">Partners</a></li>
+            <li><a href="mailto:contact@ssqf.se">Contact</a></li>
+            <li><a href="https://www.linkedin.com/company/kthqif/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Stockholm Student Quantitative Fund · Org.nr 802558-6754</p>
+        <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/logo.js?v=9"></script>
+  <script src="js/reveal.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
+</body>
+</html>
