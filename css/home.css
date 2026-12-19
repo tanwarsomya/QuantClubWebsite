@@ -25,7 +25,9 @@
   position: relative; isolation: isolate;
   margin-top: -100px; /* slide up under the sticky nav (nav-inner height) */
   padding: calc(var(--section) + 100px) 0 var(--section);
-  background: var(--ink) url("../assets/kth-campus.jpg") center 40% / cover no-repeat;
+  background: var(--ink) url("../assets/kth-campus-1920.jpg") center 40% / cover no-repeat;
+  /* Sized versions: browsers pick by screen density; smaller screens get smaller files (see the 900px query). */
+  background-image: image-set(url("../assets/kth-campus-1920.jpg") 1x, url("../assets/kth-campus.jpg") 2x);
 }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -130,7 +132,7 @@
 
 @media (max-width: 900px) {
   .nav-inner { height: 76px; }
-  .hero { margin-top: -76px; padding-top: calc(var(--section) + 76px); }
+  .hero { margin-top: -76px; padding-top: calc(var(--section) + 76px); background-image: image-set(url("../assets/kth-campus-1280.jpg") 1x, url("../assets/kth-campus-1920.jpg") 2x); }
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0;
