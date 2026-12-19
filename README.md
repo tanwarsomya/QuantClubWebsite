@@ -47,7 +47,9 @@ Live at [ssqf.se](https://ssqf.se).
 │   ├── team-table.jpg
 │   ├── logo-mark.png            Logo mark, dark (nav)
 │   ├── logo-mark-light.png      Logo mark, light (footer)
-│   └── favicon.png              Browser tab icon
+│   ├── favicon.png              Browser tab icon (192px)
+│   └── apple-touch-icon.png     Home-screen icon on iPhone and iPad
+├── favicon.ico                  Tab icon at the site root (16, 32 and 48px), also used by Google Search
 └── CNAME                        Custom domain for GitHub Pages (ssqf.se)
 ```
 
@@ -68,7 +70,8 @@ All pages sit in the root folder, so every link to a shared file is a plain rela
 | A link in the nav or footer              | Every HTML page (see [Links](#links))                       |
 | Home page layout, nav or footer styling  | `css/home.css`                                              |
 | Inner page layout                        | `css/pages.css`                                             |
-| The logo                                 | `assets/logo-mark*.png`, `assets/favicon.png`, `js/logo.js` |
+| The logo                                 | `assets/logo-mark*.png`, `js/logo.js`                       |
+| The browser tab icon                     | `favicon.ico`, `assets/favicon.png`, `assets/apple-touch-icon.png` |
 
 ---
 
@@ -151,6 +154,8 @@ If the number of people changes, update "Core members" in the key figures on the
 ### Logo
 
 `js/logo.js` adds the logo to every `<span data-logo>`: the dark mark (`assets/logo-mark.png`) in the nav and the light one (`assets/logo-mark-light.png`) inside the footer, next to the "Stockholm Student / Quantitative Fund" wordmark. To update the logo, replace those files and keep the same names. The marks are shown 38px wide, so 160px-wide PNGs are plenty.
+
+The tab icons are made from the same mark: `favicon.ico` and `assets/favicon.png` on a transparent background, and `assets/apple-touch-icon.png` on the paper colour. After replacing them, raise the `?v=` number on the icon links in every page, because browsers keep tab icons cached for a long time.
 
 ### After changing CSS or JS
 
