@@ -104,10 +104,10 @@ address { font-style: normal; }
 /* Scroll reveal: the inline script in <head> adds .js-reveal to <html>; js/reveal.js
  * adds .is-visible the first time each element enters the viewport.
  * Keep this selector list in sync with TARGETS in js/reveal.js. */
-.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project, .member) {
+.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project) {
   opacity: 0;
 }
-.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project, .member).is-visible {
+.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project).is-visible {
   animation: reveal-in .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s) both;
 }
 @keyframes reveal-in {
