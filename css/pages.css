@@ -19,7 +19,7 @@
 .team-about .split { align-items: start; }
 .team-about .body + .body { margin-top: 22px; }
 .team-about .steps { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
-.team-about .step { padding-bottom: 28px; }
+.team-about .step { padding: 22px 0; }
 
 /* Team page: ongoing projects */
 .projects { padding: var(--section) 0; }
