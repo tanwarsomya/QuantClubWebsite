@@ -15,7 +15,7 @@
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max: 1440px;
   --gutter: 40px;
-  --section: 120px;
+  --section: 88px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -95,10 +95,10 @@ address { font-style: normal; }
 .link-muted:hover { color: var(--paper); }
 
 @media (max-width: 900px) {
-  :root { --gutter: 32px; --section: 88px; }
+  :root { --gutter: 32px; --section: 72px; }
 }
 @media (max-width: 640px) {
-  :root { --gutter: 20px; --section: 64px; }
+  :root { --gutter: 20px; --section: 56px; }
 }
 
 /* Scroll reveal: the inline script in <head> adds .js-reveal to <html>; js/reveal.js

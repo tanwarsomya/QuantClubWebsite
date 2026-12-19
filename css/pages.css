@@ -5,13 +5,13 @@
   margin-top: -100px;
   padding: calc(var(--section) + 100px) 0 var(--section);
 }
-.page-head .lead { margin-top: 32px; max-width: 46ch; }
-.back { display: inline-block; margin-bottom: 40px; }
+.page-head .lead { margin-top: 24px; max-width: 46ch; }
+.back { display: inline-block; margin-bottom: 28px; }
 
 /* Openings */
 .positions { padding: var(--section) 0; }
 .positions-count { color: var(--slate); font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.positions-empty { max-width: 760px; }
+.positions-empty > p { max-width: 60ch; }
 .positions-empty .actions { margin-top: 8px; }
 
 /* Team page: longer description with focus areas */
@@ -30,7 +30,7 @@
 .project p:not(.tag) { color: var(--mist); }
 
 /* Team page: members */
-.members { padding: var(--section) 0; }
+.members { padding: var(--section) 0 48px; }
 /* No projects section in between (same background): close the gap. */
 .team-about + .members { padding-top: 0; }
 .member-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -51,7 +51,7 @@
 /* Straight after the members list (same background): join with a rule instead of a gap. */
 .members + .contact-strip { padding-top: 0; }
 .members + .contact-strip .contact-inner { align-items: start; }
-.members + .contact-strip .contact-inner > div { padding-top: 56px; border-top: 1px solid var(--line-light); }
+.members + .contact-strip .contact-inner > div { padding-top: 40px; border-top: 1px solid var(--line-light); }
 .contact-email {
   font: 300 clamp(1.6rem, 2.6vw, 2.1rem)/1.2 var(--serif);
   border-bottom: 1px solid var(--line-light);
