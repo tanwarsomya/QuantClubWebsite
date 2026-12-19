@@ -42,6 +42,8 @@
 .figures-grid > div { display: flex; flex-direction: column-reverse; gap: 6px; padding-left: 28px; border-left: 1px solid var(--line-light); }
 .figures-grid > div:first-child { padding-left: 0; border-left: 0; }
 .figures-grid dd { font: 300 2.6rem/1 var(--serif); }
+/* Text instead of a number: smaller so it fits a narrow column. */
+.figures-grid dd.soon { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.3; }
 .figures-grid dt { color: var(--slate); font-size: 0.95rem; }
 
 /* About */
@@ -106,19 +108,7 @@
 .path-member { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .path-member .tag, .path-member > p:not(.tag) { color: var(--mist); }
 
-.luma-mock { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: auto; }
-.luma-mock input {
-  min-width: 0;
-  padding: 13px 14px;
-  border: 1px solid var(--line-dark);
-  background: transparent;
-  color: var(--paper);
-  font: 400 1rem var(--sans);
-}
-.luma-mock input::placeholder { color: var(--dim); }
-.luma-mock input:focus { outline: none; border-color: var(--paper); }
-.luma-mock .btn { padding-inline: 18px; }
-.form-note { grid-column: 1 / -1; font-size: 0.85rem; color: var(--mist); }
+.form-note { font-size: 0.85rem; color: var(--mist); }
 
 /* Footer */
 .footer { padding: 72px 0 40px; }
@@ -160,7 +150,6 @@
   .section-head { flex-direction: column; align-items: flex-start; }
   .steps, .team-grid { grid-template-columns: 1fr; }
   .team { padding-inline: 0; }
-  .luma-mock { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-bottom { flex-direction: column; }
 }
