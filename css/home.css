@@ -90,6 +90,11 @@
 .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
 .logo-grid li { display: grid; place-items: center; height: 78px; border: 1px solid var(--line-dark); color: var(--mist); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
+/* "Coming soon" placeholder for sections without content yet (insights, partners) */
+.coming-soon { padding: 48px 32px; border: 1px solid var(--line-light); text-align: center; font: 300 1.75rem/1.2 var(--serif); color: var(--slate); }
+.dark .coming-soon { border-color: var(--line-dark); color: var(--mist); }
+.partners .coming-soon { margin-top: 40px; }
+
 /* Get involved */
 .join { padding: var(--section) 0; }
 .join-intro { margin-top: 24px; max-width: 46ch; }
