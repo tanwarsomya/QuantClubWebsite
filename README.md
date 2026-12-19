@@ -1,8 +1,10 @@
 # Stockholm Student Quantitative Fund — Website
 
-The public website for the Stockholm Student Quantitative Fund. It introduces our four teams (Research, Trading & Risk, Development and Marketing & Sales), explains who we are and links to our application form.
+The public website for the Stockholm Student Quantitative Fund (SSQF), the student-run quantitative fund at KTH. It introduces the fund and its four teams (Research & Trading, Development, Marketing & Sales and the Board), lists open positions, publishes articles and links to membership sign-up on Luma.
 
-I built it as a plain static site in HTML, CSS and vanilla JavaScript, with no framework, no build step and no dependencies. The look is light and editorial: a warm white background, soft gold and red washes, gold and red accents and high-contrast serif type.
+It is a plain static site in HTML, CSS and vanilla JavaScript, with no framework, no build step and no dependencies. The look is institutional and editorial: near-black and warm off-white sections, slate accents and light serif headings.
+
+Live at [ssqf.se](https://ssqf.se).
 
 ---
 
@@ -11,9 +13,10 @@ I built it as a plain static site in HTML, CSS and vanilla JavaScript, with no f
 - [Project structure](#project-structure)
 - [Where to change things](#where-to-change-things)
 - [Running locally](#running-locally)
-- [How it works](#how-it-works)
+- [Pages](#pages)
 - [Making changes](#making-changes)
 - [Design system](#design-system)
+- [Performance](#performance)
 - [Deployment](#deployment)
 
 ---
@@ -21,51 +24,57 @@ I built it as a plain static site in HTML, CSS and vanilla JavaScript, with no f
 ## Project structure
 
 ```
-├── index.html               Home page
-├── teams/                   One page per team
-│   ├── research.html
-│   ├── risk.html            (Trading & Risk)
-│   ├── development.html
-│   └── marketing.html       (Marketing & Sales)
+├── index.html                   Home page
+├── positions.html               Open positions
+├── team-research-trading.html   Team pages, one per team
+├── team-development.html
+├── team-marketing.html
+├── team-board.html
+├── insight-petter-kolm.html     Article: fireside chat with Petter Kolm
 ├── css/
-│   ├── base.css             Colours, fonts, reset, background   (every page)
-│   ├── components.css       Nav, buttons, visuals, footer       (every page)
-│   ├── home.css             Hero, team columns, About, Recruitment (index.html only)
-│   └── team-page.css        Team page layout                    (teams/*.html only)
+│   ├── base.css                 Colours, fonts, reset, type, buttons, scroll reveal   (every page)
+│   ├── home.css                 Nav, hero and home page sections, footer              (every page)
+│   └── pages.css                Inner pages: page header, positions, team pages, article (every page except index.html)
 ├── js/
-│   ├── visuals.js           The four team animations            (every page)
-│   └── main.js              Nav, footer year, animation playback (every page)
-└── assets/
-    ├── logo.png             Fund logo (dark, used on the site)
-    ├── logo-white.png       Fund logo (white, for dark backgrounds)
-    ├── favicon.png          Browser tab icon (square crop of the Q)
-    └── hero-mesh.svg        Faint curved mesh behind the home page hero
+│   ├── logo.js                  Inserts the logo mark and wordmark into [data-logo]
+│   ├── reveal.js                Fades sections in the first time they scroll into view
+│   └── main.js                  Mobile menu toggle and footer year
+├── assets/
+│   ├── kth-campus.jpg           Hero photo, 2560px (high-density screens)
+│   ├── kth-campus-1920.jpg      Hero photo, 1920px (desktop)
+│   ├── kth-campus-1280.jpg      Hero photo, 1280px (tablet and phone)
+│   ├── trading-desk.jpg         About section photos
+│   ├── team-table.jpg
+│   ├── logo-mark.png            Logo mark, dark (nav)
+│   ├── logo-mark-light.png      Logo mark, light (footer)
+│   └── favicon.png              Browser tab icon
+└── CNAME                        Custom domain for GitHub Pages (ssqf.se)
 ```
 
-Every page loads `base.css`, `components.css` and then its own stylesheet, followed by `visuals.js` and then `main.js`. The order matters: later files build on earlier ones.
+All pages sit in the root folder, so every link to a shared file is a plain relative path (`css/base.css`, `index.html#teams`).
 
 ---
 
 ## Where to change things
 
-| I want to change…                          | Edit                                                   |
-| ------------------------------------------ | ------------------------------------------------------ |
-| A colour or font                           | `css/base.css` (the `:root` block)                     |
-| Text on the home page                      | `index.html`                                           |
-| A team's description or members           | `teams/<team>.html`                                    |
-| A link in the nav or footer                | Every HTML page (see [Links](#links))                  |
-| The nav, buttons or footer styling         | `css/components.css`                                   |
-| The home page layout                       | `css/home.css`                                         |
-| The team page layout                       | `css/team-page.css`                                    |
-| How a team animation looks                 | `js/visuals.js`                                        |
-| When animations play                       | `js/main.js`                                           |
-| The logo                                   | `assets/logo.png` and `assets/favicon.png`             |
+| I want to change…                        | Edit                                                        |
+| ---------------------------------------- | ----------------------------------------------------------- |
+| A colour, font or spacing                | `css/base.css` (the `:root` block)                          |
+| Text on the home page                    | `index.html`                                                |
+| The key figures (members, projects …)    | `index.html`, the `.figures` section                        |
+| A team's description, projects or members| `team-<team>.html`                                          |
+| Open positions                           | `positions.html` (see [Open positions](#open-positions))    |
+| Add an article                           | See [Articles](#articles)                                   |
+| A link in the nav or footer              | Every HTML page (see [Links](#links))                       |
+| Home page layout, nav or footer styling  | `css/home.css`                                              |
+| Inner page layout                        | `css/pages.css`                                             |
+| The logo                                 | `assets/logo-mark*.png`, `assets/favicon.png`, `js/logo.js` |
 
 ---
 
 ## Running locally
 
-Open `index.html` in a browser, or serve the folder:
+Serve the folder:
 
 ```bash
 python -m http.server 5173
@@ -75,45 +84,34 @@ Then visit http://localhost:5173.
 
 ---
 
-## How it works
+## Pages
 
 ### Home page (`index.html`)
 
-| Section     | Selector            | Description                                                         |
-| ----------- | ------------------- | ------------------------------------------------------------------- |
-| Background  | `.aurora`, `.grain` | Blurred, slowly drifting colour blobs with a film-grain overlay     |
-| Navigation  | `header.nav`        | Links, centred logo, Join button, social icons                      |
-| Hero        | `.hero`             | Fund name, tagline, KTH line and buttons, over a faint curved mesh  |
-| Teams       | `#teams`            | Four full-height columns, each with its own animated canvas         |
-| About       | `#about`            | Logo, wordmark and fund description                                  |
-| Recruitment | `#recruitment`      | Poster-style "Recruitment Open" section linking to the application form |
-| Footer      | `#contact`          | Link columns and copyright                                          |
+| Section            | Selector       | Description                                                          |
+| ------------------ | -------------- | -------------------------------------------------------------------- |
+| Navigation         | `header.nav`   | Frosted bar over the hero; collapses into a menu below 900px         |
+| Hero               | `.hero`        | KTH campus photo, tagline and buttons                                |
+| Key figures        | `.figures`     | Core members, projects ongoing, founded, partners                    |
+| About              | `#about`       | Who we are, with two photos                                          |
+| Approach           | `#approach`    | Research, Develop, Test                                              |
+| Teams              | `#teams`       | One card per team, linking to its page                               |
+| Insights           | `#insights`    | Featured article card (`.feature`)                                   |
+| Partners           | `#partners`    | "Coming soon" until partners are announced                           |
+| Get involved       | `#join`        | Become a member (Luma) and Apply for a position (positions page)     |
+| Footer             | `#contact`     | Address, contact email, link columns and social links                |
 
-### Team pages (`teams/*.html`)
+### Inner pages
 
-| Section           | Selector       | Description                                          |
-| ----------------- | -------------- | ---------------------------------------------------- |
-| Hero              | `.tp-hero`     | Team name, summary, apply button and the team visual |
-| What we do        | `.tp-focus`    | Description and focus-area cards                     |
-| Members           | `.tp-members`  | One `.tp-member` card per person                     |
-| Call to action    | `.tp-cta`      | "Join" section linking to the application form       |
+Every inner page starts with a dark `.page-head` (it slides up under the nav like the hero) and ends with the same footer.
 
-Each team page sets its accent colour with `--accent` on `<body>`, which tints the labels, avatars and card borders.
+- **Team pages** (`team-*.html`): About the team (description and numbered focus areas), Ongoing projects (only where a team has any), Members, and a "Want to join" strip.
+- **Open positions** (`positions.html`): current openings (or a "no open positions" message), the teams you can join, and the contact email.
+- **Articles** (`insight-*.html`): title, byline, the article text with a sidebar about the guest and a list of sections, and a sign-up strip at the end.
 
-### Team animations
+### Scroll reveal
 
-`js/visuals.js` defines one drawing function per team and exposes them as `window.TeamVisuals`:
-
-| `data-team`   | Visual                                                          |
-| ------------- | --------------------------------------------------------------- |
-| `research`    | Monte Carlo price paths fanning out from a common origin        |
-| `risk`        | A return distribution filling in, with the 95% VaR tail in red  |
-| `development` | A grid of code glyphs forming a "Q", swept by a scan line       |
-| `marketing`   | Broadcast rays and expanding rings from a glowing centre        |
-
-Each function takes `(ctx, width, height, fit)` and returns a `draw()` function for one frame. A canvas with `data-fit="center"` centres its visual (team page heroes). Otherwise the visual sits above the column text (home page).
-
-`js/main.js` finds every element with a `data-team` attribute and a `<canvas class="team-canvas">` inside, runs its visual ahead `WARMUP_FRAMES` frames and leaves it as a dimmed still image. An animation plays only while its element is hovered, or while a link inside it has keyboard focus. On touch screens, tapping plays it and pauses the others. The playing element gets an `is-playing` class, which brightens the canvas. A single `requestAnimationFrame` loop draws whatever is playing and stops entirely when nothing is. Canvases are rebuilt on resize. Visitors with `prefers-reduced-motion` set only ever see the still frames.
+`js/reveal.js` fades and lifts elements in the first time they enter the viewport. The elements it animates are listed in `TARGETS` in `js/reveal.js` and in the `.js-reveal` rule in `css/base.css`; keep the two lists the same. Visitors with `prefers-reduced-motion` set see everything immediately, with no animation.
 
 ---
 
@@ -121,75 +119,84 @@ Each function takes `(ctx, width, height, fit)` and returns a `draw()` function 
 
 ### Links
 
-The nav and footer are repeated in every HTML page, so a link change has to be made in all five files. Search the project for the old URL and replace it everywhere.
+The nav and footer are repeated in every HTML page, so a link change has to be made in all seven files. Search the project for the old URL and replace it everywhere.
 
-| Link             | Used in                                                                |
-| ---------------- | ---------------------------------------------------------------------- |
-| Application form | Nav "Join", "apply to …" links and buttons for teams that are recruiting |
-| LinkedIn         | Nav icon, footer                                                       |
-| Instagram        | Footer                                                                 |
-| Email            | Nav icon, footer "Contact"                                             |
+| Link                | URL                                              | Used in                                                    |
+| ------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| Membership (Luma)   | https://luma.com/ssqf                            | "Become a member" buttons (home, positions, articles)      |
+| Email               | contact@ssqf.se                                  | Footer, "Contact us" buttons, positions page               |
+| LinkedIn            | https://www.linkedin.com/company/studentquantfund/ | Footer                                                   |
+| Instagram           | https://www.instagram.com/kthqif/                | Footer                                                     |
 
-Pages in `teams/` sit one folder down, so their links to shared files start with `../` (for example `../css/base.css` and `../index.html#about`).
+### Open positions
+
+`positions.html` shows a "No open positions right now" box when nothing is open. When a recruitment round opens, replace that box with one card per role, using the markup in the comment above the box (it reuses the `.path` card style), and update the "0 open positions" count next to the heading.
 
 ### Team content
 
-On the home page, each team's name and summary are the `<h2>` and `<p>` inside its `<article class="team">`. Everything else about a team is on its page in `teams/`. To add a member there, copy an existing `.tp-member` card and edit its text.
+On the home page, each team's name and one-line summary are in its `<article class="team">`. Everything else is on its own page:
 
-### Opening or closing recruitment
+- **Members:** one `<li class="member">` per person in the Members list. Copy an existing one and change the initials, name and role.
+- **Projects:** one `<article class="project">` per project in the Ongoing projects section. If a team has no projects, leave the whole section out.
+- **Focus areas:** one `<li class="step">` per area in the About section; number them in order.
 
-Only Marketing & Sales is recruiting right now. Teams that aren't recruiting simply have no apply link or button; nothing on the site says they are closed.
+If the number of people changes, update "Core members" in the key figures on the home page.
 
-To close a team:
+### Articles
 
-1. In `index.html`, delete the team's `<a class="team-link" …>apply to …</a>` and remove it from the Recruitment list (`.recruit-teams`). The column keeps a reserved row, so the teams stay aligned.
-2. On its page in `teams/`, delete the hero's `Apply to …` button and the `<!-- Call to action -->` section at the bottom.
-
-To open a team, do the reverse, copying the apply link from the Marketing & Sales column in `index.html` and the button and call-to-action section from `teams/marketing.html`. If it's the only team recruiting, update the hero's "Join Marketing & Sales" button too.
-
-### Adding a team
-
-1. Copy one of the pages in `teams/` to `teams/<team>.html`. Change its title, text, `--accent` on `<body>` and `data-team` on `.tp-visual`.
-2. In `index.html`, add an `<article class="team" data-team="<team>">` column and add the team to the Recruitment list and footer.
-3. Add the team to the footer of every team page.
-4. In `css/home.css`, update `grid-template-columns: repeat(4, 1fr)` on `.teams`.
-5. For a new animation, add a drawing function to `js/visuals.js` and to the object it returns, keyed by the new `data-team` value. Otherwise reuse an existing value.
-
-To remove a team, undo the same steps.
+1. Copy `insight-petter-kolm.html` to `insight-<topic>.html` and replace the title, byline, text, sidebar and `<meta name="description">`.
+2. Give each `<h2>` in the article an `id` and list them in the sidebar's "In this article".
+3. On the home page, point the `.feature` card in `#insights` to the new page and update its tag, title and summary.
 
 ### Logo
 
-The logo is the Q and mesh mark, cut out of the official artwork onto a transparent background. `assets/logo.png` (dark) is used in the nav and the About section, and `assets/favicon.png` is a square crop around the Q for the browser tab. `assets/logo-white.png` is the same mark in white, for dark backgrounds such as posters. To update the logo, replace these files and keep the same names. The mark is wide, so the nav sizes it by height.
+`js/logo.js` adds the logo to every `<span data-logo>`: the dark mark (`assets/logo-mark.png`) in the nav and the light one (`assets/logo-mark-light.png`) inside the footer, next to the "Stockholm Student / Quantitative Fund" wordmark. To update the logo, replace those files and keep the same names. The marks are shown 38px wide, so 160px-wide PNGs are plenty.
+
+### After changing CSS or JS
+
+Every page loads its stylesheets and scripts with a version number, for example `css/base.css?v=13`. After changing a CSS or JS file, raise that number in every HTML page so browsers fetch the new file instead of a cached copy.
 
 ---
 
 ## Design system
 
-Colours and fonts are defined as custom properties on `:root` in `css/base.css`. Every text colour reads at 4.5:1 or better on the background. The animations use the same colours, listed at the top of `js/visuals.js`, so update both when changing the palette.
+Colours and fonts are custom properties on `:root` in `css/base.css`. Every text colour reads at 4.5:1 or better against its background.
 
-| Token       | Value     | Use                          |
-| ----------- | --------- | ---------------------------- |
-| `--bg`      | `#fdfcf9` | Background (warm white)      |
-| `--ink`     | `#16130f` | Headings, primary text       |
-| `--soft`    | `#3d3832` | Body paragraphs              |
-| `--muted`   | `#6b645b` | Secondary text               |
-| `--card`    | `#ffffff` | Team page cards              |
-| `--ember`   | `#b84d1c` | Research accent              |
-| `--crimson` | `#b8322a` | Trading & Risk accent, Apply hover |
-| `--teal`    | `#1d7a61` | Development accent           |
-| `--amber`   | `#9a6a12` | Marketing & Sales accent, gold text |
-| `--gold`    | `#d9a441` | Sparkles, Join hover (decoration only, too light for text) |
+| Token          | Value                     | Use                                         |
+| -------------- | ------------------------- | ------------------------------------------- |
+| `--ink`        | `#1b1b1d`                 | Dark sections, text on light sections       |
+| `--paper`      | `#f4f2ec`                 | Light sections, text on dark sections       |
+| `--stone`      | `#d2ccc0`                 | Image placeholders                          |
+| `--accent`     | `#535a6b`                 | Solid buttons, member initials              |
+| `--slate`      | `#545b6b`                 | Secondary text on light sections            |
+| `--mist`       | `#a7abb4`                 | Secondary text on dark sections             |
+| `--dim`        | `#8b909b`                 | Eyebrows and quiet links on dark sections   |
+| `--line-dark`  | paper at 16%              | Rules and borders on dark sections          |
+| `--line-light` | ink at 16%                | Rules and borders on light sections         |
+
+Sections alternate between `.dark` and `.light`. Spacing comes from `--gutter` (side padding) and `--section` (vertical padding), which shrink at the breakpoints.
 
 Typefaces, all from Google Fonts:
 
-- **Cormorant Garamond:** headings
-- **Inter:** body text
-- **JetBrains Mono:** labels and links
+- **Newsreader** (300, 400): headings, key figures, article lead
+- **Figtree** (400, 500): body text, labels, buttons
+- **Playfair Display** (400): the wordmark next to the logo only
 
-Layouts have breakpoints at 900px (tablet) and 640px (phone). Each CSS file keeps its own responsive rules at the bottom.
+Layouts have breakpoints at 900px (tablet) and 640px (phone).
+
+---
+
+## Performance
+
+- Images are sized for how large they're shown. The hero uses `image-set()` to serve the 1280px, 1920px or 2560px photo depending on screen size and pixel density.
+- The About photos load lazily and decode off the main thread.
+- Only the font weights the site uses are requested.
+- When adding images, resize them to at most twice their displayed width and save JPEGs at about 80% quality.
 
 ---
 
 ## Deployment
 
-The site is hosted with GitHub Pages from the `main` branch. Every push to `main` updates the live site.
+The site is hosted with GitHub Pages from the `main` branch, on the custom domain in `CNAME`. **Every push to `main` updates the live site.**
+
+Work happens on feature branches, which are merged into `redesign` with a pull request. `redesign` is merged into `main` only when the work is ready to go live.
