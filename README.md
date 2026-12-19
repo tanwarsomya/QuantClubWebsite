@@ -128,8 +128,8 @@ The nav and footer are repeated in every HTML page, so a link change has to be m
 | ------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
 | Membership (Luma)   | https://luma.com/ssqf                            | "Become a member" buttons (home, positions, articles)      |
 | Email               | contact@ssqf.se                                  | Footer, "Contact us" buttons, positions page               |
-| LinkedIn            | https://www.linkedin.com/company/studentquantfund/ | Footer                                                   |
-| Instagram           | https://www.instagram.com/kthqif/                | Footer                                                     |
+| LinkedIn            | https://www.linkedin.com/company/studenquantfund | Footer                                                     |
+| Instagram           | https://www.instagram.com/kthssqf/               | Footer                                                     |
 
 ### Open positions
 
