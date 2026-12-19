@@ -15,7 +15,7 @@
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max: 1440px;
   --gutter: 40px;
-  --section: 120px;
+  --section: 88px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -95,19 +95,19 @@ address { font-style: normal; }
 .link-muted:hover { color: var(--paper); }
 
 @media (max-width: 900px) {
-  :root { --gutter: 32px; --section: 88px; }
+  :root { --gutter: 32px; --section: 72px; }
 }
 @media (max-width: 640px) {
-  :root { --gutter: 20px; --section: 64px; }
+  :root { --gutter: 20px; --section: 56px; }
 }
 
 /* Scroll reveal: the inline script in <head> adds .js-reveal to <html>; js/reveal.js
  * adds .is-visible the first time each element enters the viewport.
  * Keep this selector list in sync with TARGETS in js/reveal.js. */
-.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path) {
+.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project) {
   opacity: 0;
 }
-.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path).is-visible {
+.js-reveal :is(.hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project).is-visible {
   animation: reveal-in .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s) both;
 }
 @keyframes reveal-in {

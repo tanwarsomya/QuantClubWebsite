@@ -7,9 +7,9 @@
   <meta name="description" content="Stockholm Student Quantitative Fund: a student-run quantitative fund at KTH, applying research, technology and disciplined risk management to systematic investing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Playfair+Display:wght@400&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=13">
+  <link rel="stylesheet" href="css/home.css?v=13">
   <script>
     /* Hide reveal targets before first paint; js/reveal.js shows them as they scroll in. */
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-reveal");
@@ -52,10 +52,10 @@
 
     <section class="figures light" aria-label="Key figures">
       <dl class="container figures-grid">
-        <div><dt>Members</dt><dd>[XX]</dd></div>
-        <div><dt>Strategies researched</dt><dd>[XX]</dd></div>
-        <div><dt>Founded</dt><dd>[Year]</dd></div>
-        <div><dt>Partners</dt><dd>[XX]</dd></div>
+        <div><dt>Core members</dt><dd>15</dd></div>
+        <div><dt>Projects ongoing</dt><dd>4</dd></div>
+        <div><dt>Founded</dt><dd>2026</dd></div>
+        <div><dt>Partners</dt><dd class="soon">Coming soon</dd></div>
       </dl>
     </section>
 
@@ -66,14 +66,13 @@
           <h2 id="about-title" class="section-title">Bridging academic theory and systematic investing.</h2>
           <p class="body">Stockholm Student Quantitative Fund is run by students at KTH Royal Institute of Technology who apply mathematics, statistics and software to financial markets.</p>
           <p class="body">Our members research, build and test systematic strategies under the same standards of rigour and risk management used across the industry.</p>
-          <a class="link" href="#">Learn more about us <span aria-hidden="true">→</span></a>
         </div>
         <div class="about-photos">
           <figure class="about-photo">
-            <img src="assets/trading-desk.jpg" alt="A trading desk with several screens showing market data" width="1280" height="853" loading="lazy">
+            <img src="assets/trading-desk.jpg" alt="A trading desk with several screens showing market data" width="900" height="600" loading="lazy" decoding="async">
           </figure>
           <figure class="about-photo">
-            <img src="assets/team-table.jpg" alt="Students working together around a table with notebooks and laptops" width="612" height="408" loading="lazy">
+            <img src="assets/team-table.jpg" alt="Students working together around a table with notebooks and laptops" width="612" height="408" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
@@ -98,13 +97,12 @@
             <p class="eyebrow">Our teams</p>
             <h2 id="teams-title" class="section-title">Four teams. One fund.</h2>
           </div>
-          <a class="link" href="#">View all teams <span aria-hidden="true">→</span></a>
         </div>
         <div class="team-grid">
-          <article class="team"><h3>Research &amp; Trading</h3><p>Signals, models, execution and position limits.</p><a class="link link-muted" href="#">Explore <span aria-hidden="true">→</span></a></article>
-          <article class="team"><h3>Development</h3><p>Infrastructure, data pipelines and backtesting.</p><a class="link link-muted" href="#">Explore <span aria-hidden="true">→</span></a></article>
-          <article class="team"><h3>Marketing &amp; Sales</h3><p>Partnerships, events and community.</p><a class="link link-muted" href="#">Explore <span aria-hidden="true">→</span></a></article>
-          <article class="team"><h3>Board</h3><p>Leading the fund and coordinating the teams.</p><a class="link link-muted" href="#">Meet the board <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Research &amp; Trading</h3><p>Signals, models, execution and position limits.</p><a class="link link-muted" href="team-research-trading.html">Explore <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Development</h3><p>Infrastructure, data pipelines and backtesting.</p><a class="link link-muted" href="team-development.html">Explore <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Marketing &amp; Sales</h3><p>Partnerships, events and community.</p><a class="link link-muted" href="team-marketing.html">Explore <span aria-hidden="true">→</span></a></article>
+          <article class="team"><h3>Board</h3><p>Leading the fund and coordinating the teams.</p><a class="link link-muted" href="team-board.html">Meet the board <span aria-hidden="true">→</span></a></article>
         </div>
       </div>
     </section>
@@ -116,23 +114,21 @@
             <p class="eyebrow">Insights</p>
             <h2 id="insights-title" class="section-title">Latest from the fund</h2>
           </div>
-          <a class="link" href="#">All insights <span aria-hidden="true">→</span></a>
         </div>
-        <div class="post-grid">
-          <a class="post" href="#"><div class="post-img" aria-hidden="true"></div><p class="tag">Research</p><h3>[Title of research note]</h3><p class="date">[Date]</p></a>
-          <a class="post" href="#"><div class="post-img" aria-hidden="true"></div><p class="tag">Event</p><h3>[Title of event recap]</h3><p class="date">[Date]</p></a>
-          <a class="post" href="#"><div class="post-img" aria-hidden="true"></div><p class="tag">News</p><h3>[Title of announcement]</h3><p class="date">[Date]</p></a>
-        </div>
+        <a class="feature" href="insight-petter-kolm.html">
+          <p class="tag">Fireside chat</p>
+          <h3>A Wall Street quant’s advice for students: learn the maths, question the data</h3>
+          <p>Petter Kolm, Risk.net’s Buy-side Quant of the Year and longtime director of Mathematics in Finance at NYU Courant, on why data matters more than models, master’s versus PhD, and how quant careers keep changing.</p>
+          <span class="link">Read the article <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </section>
 
     <section id="partners" class="partners dark" aria-labelledby="partners-title">
       <div class="container">
-        <p class="eyebrow center">Partners</p>
-        <h2 id="partners-title" class="section-title center">Supported by industry</h2>
-        <ul class="logo-grid">
-          <li>[Logo]</li><li>[Logo]</li><li>[Logo]</li><li>[Logo]</li>
-        </ul>
+        <p class="eyebrow">Partners</p>
+        <h2 id="partners-title" class="section-title">Supported by industry</h2>
+        <p class="coming-soon">Coming soon</p>
       </div>
     </section>
 
@@ -144,17 +140,15 @@
         <p class="body join-intro">We recruit students from all programmes who share our curiosity and rigour. Pick how involved you want to be.</p>
 
         <div class="paths">
-          <!-- Membership sign-up. The form is a mock: replace .luma-mock with the Luma embed code when it's ready. -->
+          <!-- Membership sign-up happens on our Luma page (luma.com/ssqf). -->
           <article class="path path-member">
             <p class="tag">Membership · open to all</p>
             <h3>Become a member</h3>
             <p>Join the community and get invites to lectures, workshops, case competitions and partner events by email. No application needed.</p>
-            <form class="luma-mock" novalidate>
-              <label class="sr-only" for="luma-email">Email address</label>
-              <input id="luma-email" type="email" name="email" placeholder="you@kth.se" autocomplete="email" required>
-              <button class="btn btn-solid" type="submit">Become a member</button>
-              <p class="form-note" role="status">Event calendar by Luma. Unsubscribe any time.</p>
-            </form>
+            <div class="path-actions">
+              <a class="btn btn-solid" href="https://luma.com/ssqf" target="_blank" rel="noopener">Become a member</a>
+              <p class="form-note">Sign up and see upcoming events on Luma.</p>
+            </div>
           </article>
 
           <article class="path">
@@ -162,7 +156,7 @@
             <h3>Apply for a position</h3>
             <p>Work in one of our teams and help run the fund. We recruit in rounds, with an application and interviews.</p>
             <div class="path-actions">
-              <a class="btn btn-solid" href="#">View open positions</a>
+              <a class="btn btn-solid" href="positions.html">View open positions</a>
               <p class="form-note" aria-hidden="true">&nbsp;</p>
             </div>
           </article>
@@ -177,7 +171,7 @@
         <div>
           <span data-logo></span>
           <p class="footer-tagline">KTH Royal Institute of Technology</p>
-          <address>KTH U-huset, Brinellvägen 28A, 114 28 Stockholm</address>
+          <address>KTH U-huset, Brinellvägen 28A, 114 28 Stockholm<br><a href="mailto:contact@ssqf.se">contact@ssqf.se</a></address>
         </div>
         <div>
           <h3>Fund</h3>
@@ -190,23 +184,22 @@
         <div>
           <h3>Connect</h3>
           <ul>
-            <li><a href="#join">Careers</a></li>
+            <li><a href="positions.html">Careers</a></li>
             <li><a href="#partners">Partners</a></li>
-            <li><a href="mailto:contact@kthquant.se">Contact</a></li>
-            <li><a href="https://www.linkedin.com/company/kthqif/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="mailto:contact@ssqf.se">Contact</a></li>
+            <li><a href="https://www.linkedin.com/company/studentquantfund/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/kthqif/" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Stockholm Student Quantitative Fund · Org.nr 802558-6754</p>
-        <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="js/logo.js"></script>
-  <script src="js/reveal.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/logo.js?v=13"></script>
+  <script src="js/reveal.js?v=13"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>

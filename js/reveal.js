@@ -4,7 +4,7 @@
 (function () {
   const root = document.documentElement;
   if (!root.classList.contains("js-reveal")) return;
-  const TARGETS = ".hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path";
+  const TARGETS = ".hero-copy > *, .hero-photo, .figures-grid > div, .eyebrow, .section-title, .split .body, .about-photo, .step, .team, .post, .logo-grid li, .path, .project";
   const STAGGER = 0.09; // seconds between items revealed in the same batch
 
   const els = [...document.querySelectorAll(TARGETS)];
