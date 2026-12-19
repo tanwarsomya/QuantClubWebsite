@@ -1,0 +1,30 @@
+/* Open positions page. Builds on the shared components in base.css and home.css. */
+
+/* Page header: plain ink, slides up under the sticky nav like the landing hero. */
+.page-head {
+  margin-top: -100px;
+  padding: calc(var(--section) + 100px) 0 var(--section);
+}
+.page-head .lead { margin-top: 32px; max-width: 46ch; }
+
+/* Openings */
+.positions { padding: var(--section) 0; }
+.positions-count { color: var(--slate); font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.positions-empty { max-width: 760px; }
+.positions-empty .actions { margin-top: 8px; }
+
+/* Contact */
+.contact-strip { padding: var(--section) 0; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+.contact-inner .body { margin-bottom: 22px; max-width: 42ch; }
+.contact-email {
+  font: 300 clamp(1.6rem, 2.6vw, 2.1rem)/1.2 var(--serif);
+  border-bottom: 1px solid var(--line-light);
+  transition: border-color .2s;
+}
+.contact-email:hover { border-color: var(--ink); }
+
+@media (max-width: 900px) {
+  .page-head { margin-top: -76px; padding-top: calc(var(--section) + 76px); }
+  .contact-inner { grid-template-columns: 1fr; gap: 24px; }
+}
