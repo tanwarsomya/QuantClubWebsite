@@ -1,0 +1,99 @@
+/* Inner pages (open positions, team pages). Builds on the shared components in base.css and home.css. */
+
+/* Page header: plain ink, slides up under the sticky nav like the landing hero. */
+.page-head {
+  margin-top: -100px;
+  padding: calc(var(--section) + 100px) 0 var(--section);
+}
+.page-head .lead { margin-top: 24px; max-width: 46ch; }
+.back { display: inline-block; margin-bottom: 28px; }
+
+/* Openings */
+.positions { padding: var(--section) 0; }
+.positions-count { color: var(--slate); font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.positions-empty > p { max-width: 60ch; }
+.positions-empty .actions { margin-top: 8px; }
+
+/* Team page: longer description with focus areas */
+.team-about { padding: var(--section) 0; }
+.team-about .split { align-items: start; }
+.team-about .body + .body { margin-top: 22px; }
+.team-about .steps { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+.team-about .step { padding: 22px 0; }
+
+/* Team page: ongoing projects */
+.projects { padding: var(--section) 0; }
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.project { display: flex; flex-direction: column; gap: 14px; padding: 32px; border: 1px solid var(--line-dark); }
+.project .tag { color: var(--dim); }
+.project h3 { font: 300 1.75rem/1.2 var(--serif); }
+.project p:not(.tag) { color: var(--mist); }
+
+/* Team page: members */
+.members { padding: var(--section) 0 48px; }
+/* No projects section in between (same background): close the gap. */
+.team-about + .members { padding-top: 0; }
+.member-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.member { display: flex; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line-light); }
+.member .initials {
+  display: grid; place-items: center; flex: none;
+  width: 52px; height: 52px; border: 1px solid var(--accent); border-radius: 50%;
+  font: 400 1.05rem/1 var(--serif); color: var(--accent);
+}
+.member h3 { font: 500 1.05rem/1.3 var(--sans); color: var(--ink); }
+.member p { color: var(--ink); font-size: 0.95rem; }
+
+/* Article (insights) */
+.article-title { max-width: 22ch; font: 300 clamp(2.4rem, 4.6vw, 3.9rem)/1.1 var(--serif); letter-spacing: -0.01em; }
+.article-byline { margin-top: 24px; color: var(--mist); }
+.article { padding: var(--section) 0; }
+.article-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 80px; align-items: start; }
+.article-body { max-width: 68ch; }
+.article-aside { display: grid; gap: 40px; }
+.article-aside > * { padding-top: 24px; border-top: 1px solid var(--line-light); }
+.article-aside h2 { margin-bottom: 14px; font: 300 1.75rem/1.2 var(--serif); }
+.facts li, .topics li { padding: 10px 0; border-bottom: 1px solid var(--line-light); color: var(--slate); }
+.facts strong { display: block; margin-bottom: 2px; color: var(--ink); font-weight: 500; }
+.facts cite { font-style: italic; }
+.topics a { color: var(--ink); transition: opacity .2s; }
+.topics a:hover { opacity: .7; }
+.article-body h2 { scroll-margin-top: 120px; }
+.article-body p { color: var(--slate); font-size: 1.125rem; line-height: 1.7; }
+.article-body p + p { margin-top: 20px; }
+.article-body .article-lead { margin-bottom: 32px; color: var(--ink); font: 300 1.5rem/1.45 var(--serif); }
+.article-body h2 { margin: 48px 0 16px; font: 300 1.75rem/1.2 var(--serif); }
+/* Dark strip straight above the dark footer: separate them with a rule. */
+.contact-strip.dark { border-bottom: 1px solid var(--line-dark); }
+
+/* Contact strip */
+.contact-strip { padding: var(--section) 0; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
+.contact-inner .body { margin-bottom: 22px; max-width: 42ch; }
+.contact-inner .actions { margin-top: 8px; }
+/* Straight after the members list (same background): join with a rule instead of a gap. */
+.members + .contact-strip { padding-top: 0; }
+.members + .contact-strip .contact-inner { align-items: start; }
+.members + .contact-strip .contact-inner > div { padding-top: 40px; border-top: 1px solid var(--line-light); }
+.contact-email {
+  font: 300 clamp(1.6rem, 2.6vw, 2.1rem)/1.2 var(--serif);
+  border-bottom: 1px solid var(--line-light);
+  transition: border-color .2s;
+}
+.contact-email:hover { border-color: var(--ink); }
+.dark .contact-email { border-color: var(--line-dark); }
+.dark .contact-email:hover { border-color: var(--paper); }
+
+@media (max-width: 900px) {
+  .page-head { margin-top: -76px; padding-top: calc(var(--section) + 76px); }
+  .contact-inner { grid-template-columns: 1fr; gap: 24px; }
+  .members + .contact-strip .contact-inner > div + div { padding-top: 0; border-top: 0; }
+  .project-grid { grid-template-columns: 1fr; }
+  .article-grid { grid-template-columns: 1fr; gap: 48px; }
+  .article-aside { order: -1; grid-template-columns: 1fr 1fr; }
+  .member-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .article-aside { grid-template-columns: 1fr; }
+  .member-grid { grid-template-columns: 1fr; }
+  .project { padding: 24px; }
+}
